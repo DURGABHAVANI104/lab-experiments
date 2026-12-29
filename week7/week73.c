@@ -1,24 +1,71 @@
 #include<stdio.h>
 
-#define PI 3.14
-#define AREA(r) (PI * r * r)
-#define PERIMETER(l, b) (2 * (l + b))
+int add(int x, int y)
+{
+    return x + y;
+}
+
+int sub(int x, int y)
+{
+    return x - y;
+}
+
+int mul(int x, int y)
+{
+    return x * y;
+}
+
+float divide(int x, int y)
+{
+    return (float)x / y;
+}
 
 int main()
 {
-    float r, l, b;
+    int a, b, choice;
 
-    printf("Enter the radius of circle: ");
-    scanf("%f", &r);
+    do
+    {
+        printf("\n1.Add 2.Subtract 3.Multiply 4.Divide 5.Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
 
-    printf("Enter the length of rectangle: ");
-    scanf("%f", &l);
+        if(choice >= 1 && choice <= 4)
+        {
+            printf("Enter two numbers: ");
+            scanf("%d %d", &a, &b);
+        }
 
-    printf("Enter the breadth of rectangle: ");
-    scanf("%f", &b);
+        switch(choice)
+        {
+            case 1:
+                printf("Addition = %d\n", add(a, b));
+                break;
 
-    printf("\nArea of Circle = %.2f", AREA(r));
-    printf("\nPerimeter of Rectangle = %.2f", PERIMETER(l, b));
+            case 2:
+                printf("Subtraction = %d\n", sub(a, b));
+                break;
+
+            case 3:
+                printf("Multiplication = %d\n", mul(a, b));
+                break;
+
+            case 4:
+                if(b != 0)
+                    printf("Division = %.2f\n", divide(a, b));
+                else
+                    printf("Division by zero is not possible\n");
+                break;
+
+            case 5:
+                printf("Exit\n");
+                break;
+
+            default:
+                printf("Invalid choice\n");
+        }
+
+    } while(choice != 5);
 
     return 0;
 }
